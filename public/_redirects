@@ -1,6 +1,7 @@
-# download.proxyflow.dev → files on GitHub releases (Cloudflare Pages)
+# download.proxyflow.dev → files on GitHub releases (served by the "releases" Worker)
 # /latest/<file>         newest release, e.g. /latest/ProxyFlow-macos.dmg
 # /<version>/<file>      a specific release, e.g. /0.1.0/ProxyFlow-macos.dmg
+# Static rules must come before dynamic ones; for dynamic rules the first match wins.
+/                  https://proxyflow.dev/download                                           302
 /latest/*          https://github.com/proxyflow/releases/releases/latest/download/:splat     302
 /:version/:file    https://github.com/proxyflow/releases/releases/download/v:version/:file   302
-/                  https://proxyflow.dev/download                                           302

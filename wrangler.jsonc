@@ -1,0 +1,12 @@
+// download.proxyflow.dev: redirects to installers on GitHub releases.
+// Static assets only; the rules live in public/_redirects.
+{
+  "name": "releases",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public"
+  },
+  "routes": [
+    { "pattern": "download.proxyflow.dev", "custom_domain": true }
+  ]
+}
