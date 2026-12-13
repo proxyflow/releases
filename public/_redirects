@@ -1,7 +1,8 @@
 # download.proxyflow.dev → files on GitHub releases (served by the "releases" Worker)
 # /latest/<file>         newest release, e.g. /latest/ProxyFlow-macos.dmg
 # /<version>/<file>      a specific release, e.g. /0.1.0/ProxyFlow-macos.dmg
-# Static rules always win over dynamic ones, so each current file has its own line.
+# Static rules always win over dynamic ones, so each /latest/ file needs its own line:
+# add one here whenever a release gains a new file name.
 /                  https://proxyflow.dev/download   302
 /latest/ProxyFlow-macos.dmg            https://github.com/proxyflow/releases/releases/latest/download/ProxyFlow-macos.dmg   302
 /latest/ProxyFlow-windows-setup.exe    https://github.com/proxyflow/releases/releases/latest/download/ProxyFlow-windows-setup.exe   302
@@ -9,6 +10,4 @@
 /latest/ProxyFlow-linux-x64.deb        https://github.com/proxyflow/releases/releases/latest/download/ProxyFlow-linux-x64.deb   302
 /latest/ProxyFlow-linux-x64.tar.gz     https://github.com/proxyflow/releases/releases/latest/download/ProxyFlow-linux-x64.tar.gz   302
 /latest/SHA256SUMS.txt                 https://github.com/proxyflow/releases/releases/latest/download/SHA256SUMS.txt   302
-# Any other file in the newest release (must stay above the version rule).
-/latest/:file      https://github.com/proxyflow/releases/releases/latest/download/:file   302
 /:version/:file    https://github.com/proxyflow/releases/releases/download/v:version/:file   302
